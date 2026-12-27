@@ -1,3 +1,10 @@
+def ask_amount(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Numbers only, try again")
+
 balance = 0
 transactions = []
 
@@ -21,7 +28,7 @@ while True:
     choice = input("Choose: ")
 
     if choice == "1":
-        amount = int(input("How much in? "))
+        amount = ask_amount("How much in? ")
         reason = input("From where? ")
         entry = f"+{amount} {reason}"
         balance = balance + amount
@@ -30,7 +37,7 @@ while True:
             f.write(entry + "\n")
         print("New balance:", balance)
     elif choice == "2":
-        amount = int(input("How much out? "))
+        amount = ask_amount("How much out? ")
         reason = input("What for? ")
         entry = f"-{amount} {reason}"
         balance = balance - amount
@@ -38,6 +45,8 @@ while True:
         with open("data.txt", "a") as f:
             f.write(entry + "\n")
         print("New balance:", balance)
+        if balance < 0:
+            print("WARNING: You are in debt territory")
     elif choice == "3":
         print("Your balance is", balance)
     elif choice == "4":
@@ -45,7 +54,7 @@ while True:
         for t in transactions:
             print(t)
     elif choice == "5":
-        print("Bonda Budaa🤑")
+        print("Bye, survive January")
         break
     else:
         print("Wrong choice, pick 1-5")
