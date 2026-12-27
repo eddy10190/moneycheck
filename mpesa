@@ -1,0 +1,47 @@
+balance = 0
+transactions = []
+
+try:
+    with open("data.txt") as f:
+        for line in f:
+            t = line.strip()
+            if t:
+                transactions.append(t)
+                balance = balance + int(t)
+except FileNotFoundError:
+    pass
+
+while True:
+    print("\n=== JAN SURVIVAL TRACKER ===")
+    print("1. Add money in")
+    print("2. Add money out")
+    print("3. See balance")
+    print("4. See all transactions")
+    print("5. Exit")
+    choice = input("Choose: ")
+
+    if choice == "1":
+        amount = int(input("How much in? "))
+        balance = balance + amount
+        transactions.append(f"+{amount}")
+        with open("data.txt", "a") as f:
+            f.write(f"+{amount}\n")
+        print("New balance:", balance)
+    elif choice == "2":
+        amount = int(input("How much out? "))
+        balance = balance - amount
+        transactions.append(f"-{amount}")
+        with open("data.txt", "a") as f:
+            f.write(f"-{amount}\n")
+        print("New balance:", balance)
+    elif choice == "3":
+        print("Your balance is", balance)
+    elif choice == "4":
+        print("--- Transactions ---")
+        for t in transactions:
+            print(t)
+    elif choice == "5":
+        print("Bye, survive January")
+        break
+    else:
+        print("Wrong choice, pick 1-5")
