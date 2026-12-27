@@ -7,7 +7,7 @@ try:
             t = line.strip()
             if t:
                 transactions.append(t)
-                balance = balance + int(t)
+                balance = balance + int(t.split()[0])
 except FileNotFoundError:
     pass
 
@@ -22,17 +22,21 @@ while True:
 
     if choice == "1":
         amount = int(input("How much in? "))
+        reason = input("From where? ")
+        entry = f"+{amount} {reason}"
         balance = balance + amount
-        transactions.append(f"+{amount}")
+        transactions.append(entry)
         with open("data.txt", "a") as f:
-            f.write(f"+{amount}\n")
+            f.write(entry + "\n")
         print("New balance:", balance)
     elif choice == "2":
         amount = int(input("How much out? "))
+        reason = input("What for? ")
+        entry = f"-{amount} {reason}"
         balance = balance - amount
-        transactions.append(f"-{amount}")
+        transactions.append(entry)
         with open("data.txt", "a") as f:
-            f.write(f"-{amount}\n")
+            f.write(entry + "\n")
         print("New balance:", balance)
     elif choice == "3":
         print("Your balance is", balance)
@@ -41,7 +45,7 @@ while True:
         for t in transactions:
             print(t)
     elif choice == "5":
-        print("Bye, survive January")
+        print("Bonda Budaa🤑")
         break
     else:
         print("Wrong choice, pick 1-5")
