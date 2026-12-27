@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from datetime import date
+
 def ask_amount(prompt):
     while True:
         try:
@@ -25,13 +27,14 @@ while True:
     print("2. Add money out")
     print("3. See balance")
     print("4. See all transactions")
-    print("5. Exit")
+    print("5. Undo last transaction")
+    print("6. Exit")
     choice = input("Choose: ")
 
     if choice == "1":
         amount = ask_amount("How much in? ")
         reason = input("From where? ")
-        entry = f"+{amount} {reason}"
+        entry = f"+{amount} {reason} {date.today()}"
         balance = balance + amount
         transactions.append(entry)
         with open("data.txt", "a") as f:
@@ -40,7 +43,7 @@ while True:
     elif choice == "2":
         amount = ask_amount("How much out? ")
         reason = input("What for? ")
-        entry = f"-{amount} {reason}"
+        entry = f"-{amount} {reason} {date.today()}"
         balance = balance - amount
         transactions.append(entry)
         with open("data.txt", "a") as f:
@@ -59,7 +62,18 @@ while True:
         for t in transactions:
             print(t)
     elif choice == "5":
+        if transactions:
+            last = transactions.pop()
+            balance = balance - int(last.split()[0])
+            with open("data.txt", "w") as f:
+                for t in transactions:
+                    f.write(t + "\n")
+            print("Removed:", last)
+            print("New balance:", balance)
+        else:
+            print("Nothing to undo")
+    elif choice == "6":
         print("Bye, survive January")
         break
     else:
-        print("Wrong choice, pick 1-5")
+        print("Wrong choice, pick 1-6")
