@@ -48,6 +48,10 @@ while True:
         if balance < 0:
             print("WARNING: You are in debt territory")
     elif choice == "3":
+        total_in = sum(int(t.split()[0]) for t in transactions if t.startswith("+"))
+        total_out = sum(int(t.split()[0]) for t in transactions if t.startswith("-"))
+        print("Total in:", total_in)
+        print("Total out:", total_out)
         print("Your balance is", balance)
     elif choice == "4":
         print("--- Transactions ---")
